@@ -1,8 +1,8 @@
 # AI Skills 创作小店
 
-> **149 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
+> **150 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
 
-[![Skills](https://img.shields.io/badge/Skills-149-blue)](skills/)
+[![Skills](https://img.shields.io/badge/Skills-150-blue)](skills/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Author](https://img.shields.io/badge/author-ERIC-orange)](https://topdigg.com)
 
@@ -103,6 +103,7 @@ GEO（生成式引擎优化）全链路、竞品情报、关键词研究、爆�
 | `fabe-sales-script` | FABE 销售法则 — 特点→优势→利益→证据，带机械校验器 | ¥19.9 |
 | `douyin-comment-crawler` | 抖音评论抓取 — 一级评论 + 二级回复，纯 Python 签名，导出 CSV/JSON | ¥29.9 |
 | `social-media-crawler` | 社媒批量采集 — 12 平台（小红书/抖音/B站/闲鱼/淘宝…）319 条命令，评论+词云+HTML报告，MIT 可商用 | ¥39.9 |
+| `cutaway` | 3D 拆解动画大师 — 一张图生成会自己拆开的 3D 场景，单文件 HTML + 60fps 影片 + 同步配乐（MIT） | ¥39.9 |
 
 ### ✍️ 内容创作（17）
 
