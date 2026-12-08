@@ -10,3 +10,4 @@ build/
 coverage_html/
 .metrics/
 target/
+.alma-snapshots

@@ -1,8 +1,8 @@
 # AI Skills 创作小店
 
-> **150 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
+> **151 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
 
-[![Skills](https://img.shields.io/badge/Skills-150-blue)](skills/)
+[![Skills](https://img.shields.io/badge/Skills-151-blue)](skills/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Author](https://img.shields.io/badge/author-ERIC-orange)](https://topdigg.com)
 
@@ -48,12 +48,13 @@ npx degit gyc567/great-skill-center/skills/geo-audit ~/.agents/skills/geo-audit
 
 ## 六大分类
 
-### 🎬 视频与电影（39）
+### 🎬 视频与电影（40）
 
 电影级视觉语言、AI 视频提示词、成片合成、动效引擎。
 
 | Skill | 说明 | 定价 |
 |-------|------|------|
+| `ai-short-drama-sales-generator` | AI 短剧带货一键生成器 — 前 30 秒高能短剧 + 后 10 秒反转带货，先声后画 + 5 个机械校验器 | ¥39.9 |
 | `charles-video-maker` | Charles 视频制作大师 — 代码逐帧渲染 + 配音流水线 + 事实核查 + 抖音复刻 | ¥39.9 |
 | `cinematic-director-language` | 电影导演视觉语言大师 — 20 方法论模块 + 12 位导演镜头语法 | ¥39.9 |
 | `cinematic-ad-film-master` | 电影广告大片大师 — 把普通产品拍成奢侈品级大片 | ¥29.9 |
