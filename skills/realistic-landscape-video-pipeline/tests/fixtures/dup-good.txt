@@ -1,0 +1,11 @@
+## DUP 1
+
+Strictly anchored to the reference master image (same time of day, weather, lighting, color palette, and raw smartphone texture). Generate exactly two separate vertical 9:16 frames side by side, no borders, no gutter, each half a complete standalone composition. Left half: wide establishing view of the rain-washed valley at early morning, mist drifting across the dark rock face, wet gravel path in the foreground. Right half: forward-facing walking POV along the same damp gravel path, uneven wooden fence posts passing along the lower left edge.
+
+## DUP 2
+
+Strictly anchored to the reference master image (same time of day, weather, lighting, color palette, and raw smartphone texture). Generate exactly two separate vertical 9:16 frames side by side, no borders, no gutter, each half a complete standalone composition. Left half: locked-off close-up looking down at a clear alpine stream over dark wet river pebbles with small mossy rocks. Right half: shallow-focus close-up on rain-soaked grass and tiny white wildflowers carrying heavy dew droplets, misty meadow and timber chalets softly out of focus behind.
+
+## DUP 3
+
+Strictly anchored to the reference master image (same time of day, weather, lighting, color palette, and raw smartphone texture). Generate exactly two separate vertical 9:16 frames side by side, no borders, no gutter, each half a complete standalone composition. Left half: medium shot from beneath the dark weathered timber eaves of an old chalet, a single heavy rainwater droplet gathering at the gutter edge, misty valley beyond. Right half: calm wide establishing view across the valley as pale soft morning light touches only the highest snow-dusted peak while the lower meadows stay in cool shade.
