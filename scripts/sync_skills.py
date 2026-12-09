@@ -28,12 +28,17 @@ REPO = Path(__file__).resolve().parents[1]
 SKILLS_SRC = REPO / "skills"
 
 # 所有 AI 工具的 Skill 目录
+# 原作者环境是 root（/root/.xxx），但硬编码 /root 在别的机器上根本不存在 ——
+# sync 会静默跳过，然后 check 报几百处"缺失"漂移，看着像仓库坏了，其实是没装。
+# 改成 Path.home()：root 用户下等价于 /root，其他机器落到自己的 home。
+# 需要临时改落点时用环境变量 SKILLS_SYNC_HOME。
+_HOME = Path(os.environ.get("SKILLS_SYNC_HOME", str(Path.home())))
 TARGETS = [
-    Path("/root/.hermes/skills"),
-    Path("/root/.claude/skills"),
-    Path("/root/.openclaw/skills"),
-    Path("/root/.codex/skills"),
-    Path("/root/.agents/skills"),
+    _HOME / ".hermes/skills",
+    _HOME / ".claude/skills",
+    _HOME / ".openclaw/skills",
+    _HOME / ".codex/skills",
+    _HOME / ".agents/skills",
 ]
 
 # 需要跳过的文件（体积大 / 可重建 / 机器相关）
