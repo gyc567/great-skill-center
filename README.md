@@ -1,8 +1,8 @@
 # AI Skills 创作小店
 
-> **153 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
+> **154 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
 
-[![Skills](https://img.shields.io/badge/Skills-153-blue)](skills/)
+[![Skills](https://img.shields.io/badge/Skills-154-blue)](skills/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Author](https://img.shields.io/badge/author-ERIC-orange)](https://topdigg.com)
 
@@ -107,13 +107,14 @@ GEO（生成式引擎优化）全链路、竞品情报、关键词研究、爆�
 | `social-media-crawler` | 社媒批量采集 — 12 平台（小红书/抖音/B站/闲鱼/淘宝…）319 条命令，评论+词云+HTML报告，MIT 可商用 | ¥39.9 |
 | `cutaway` | 3D 拆解动画大师 — 一张图生成会自己拆开的 3D 场景，单文件 HTML + 60fps 影片 + 同步配乐（MIT） | ¥39.9 |
 
-### ✍️ 内容创作（18）
+### ✍️ 内容创作（19）
 
 去 AI 味、选题、跨平台改写、信息图、复盘。
 
 | Skill | 说明 | 定价 |
 |-------|------|------|
 | `articulate-yourself-intelligently` | 清晰表达生产线 — 8~10 条核心观点库 + 微型故事/金字塔/跨域综合三框架，附观点库与成稿校验器 | ¥29.9 |
+| `topic-radar` | 爆款选题雷达 — 只认增速不认总量，T0 基线 + T1 复扫算 Δviews/h，三道拦截（过期/水帖/推广）+ 痛点钩子，每天交 3 个能拍的选题，附机械校验器 | ¥29.9 |
 | `writing-dna-skill` | 写作蒸馏器 — 6 层写作 DNA 蒸馏 + 8 条去 AI 味实测规则 | ¥29.9 |
 | `ai-humanizer` | AI 痕迹去除师 — 识别并清除 74 种 AI 写作特征 | — |
 | `content-topic-generator` / `content-writing-style` / `content-publish-precheck` | 选题 / 风格底盘 / 发布前检查 | — |
@@ -274,9 +275,6 @@ great-skill-center/
 | 📧 邮箱 | [gyc567@gmail.com](mailto:gyc567@gmail.com) |
 | 🐦 Twitter | [@EricBlock2100](https://twitter.com/EricBlock2100) ↗ |
 | 💬 微信 | `360369487` |
-| ✈️ Telegram | [https://t.me/fatoshi_block](https://t.me/fatoshi_block) ↗ |
-| 📢 Telegram 频道 | [https://t.me/cryptochanneleric](https://t.me/cryptochanneleric) ↗ |
-| 🔐 加密情报 TG 群 | [https://t.me/btcgogopen](https://t.me/btcgogopen) ↗ |
 | ▶️ YouTube 频道 | [@0XBitFinance](https://www.youtube.com/@0XBitFinance) ↗ |
 | 🌐 个人技术博客 | [topdigg.com](https://topdigg.com) ↗ |
 

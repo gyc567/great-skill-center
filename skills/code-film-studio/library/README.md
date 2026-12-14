@@ -383,9 +383,6 @@ You are responsible for the materials you use in your films.
 | 📧 Email | [gyc567@gmail.com](mailto:gyc567@gmail.com) |
 | 🐦 Twitter | [@EricBlock2100](https://twitter.com/EricBlock2100) ↗ |
 | 💬 WeChat | `360369487` |
-| ✈️ Telegram | [https://t.me/fatoshi_block](https://t.me/fatoshi_block) ↗ |
-| 📢 Telegram channel | [https://t.me/cryptochanneleric](https://t.me/cryptochanneleric) ↗ |
-| 🔐 Crypto intel TG group | [https://t.me/btcgogopen](https://t.me/btcgogopen) ↗ |
 | ▶️ YouTube | [@0XBitFinance](https://www.youtube.com/@0XBitFinance) ↗ |
 | 🌐 Tech blog | [topdigg.com](https://topdigg.com) ↗ |
 

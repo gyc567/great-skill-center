@@ -222,8 +222,5 @@ npx tsx render-all.ts
 - 邮箱：`gyc567@gmail.com`
 - Twitter：`@EricBlock2100`
 - 微信：`360369487`
-- Telegram：`https://t.me/fatoshi_block`
-- Telegram 频道：`https://t.me/cryptochanneleric`
-- 加密情报 TG 群：`https://t.me/btcgogopen`
 - YouTube：`@0XBitFinance`
 - 博客：`topdigg.com`

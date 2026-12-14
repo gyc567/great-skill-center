@@ -173,9 +173,6 @@ v2는 v1.9의 `ip-dossier.md`, `ip-contracts/`, 일곱 개 계약 기계 필드�
 | 📧 邮箱 | gyc567@gmail.com |
 | 🐦 Twitter | [@EricBlock2100](https://twitter.com/EricBlock2100) |
 | 💬 微信 | 360369487 |
-| ✈️ Telegram | [@fatoshi_block](https://t.me/fatoshi_block) |
-| 📢 Telegram 频道 | [@cryptochanneleric](https://t.me/cryptochanneleric) |
-| 🔐 加密情报 TG 群 | [@btcgogopen](https://t.me/btcgogopen) |
 | ▶️ YouTube | [@0XBitFinance](https://www.youtube.com/@0XBitFinance) |
 | 🌐 个人技术博客 | [topdigg.com](https://topdigg.com) |
 

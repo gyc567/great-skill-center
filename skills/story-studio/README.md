@@ -1,6 +1,6 @@
 <!-- AI Skills 创作小店 分发版 -->
 > 📦 本 Skill 由 **AI Skills 创作小店** 整理分发，版权归原作者 konlu 所有（CC BY-NC-SA 4.0）。
-> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487 · Telegram @fatoshi_block
+> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487
 
 <div align="center">
 

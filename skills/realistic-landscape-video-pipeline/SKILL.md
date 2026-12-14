@@ -132,7 +132,6 @@ python3 scripts/verify_final.py final/output.mp4
 
 **ERIC** · AI技术专家，专注于人工智能和自动化工具的研究与应用
 邮箱 `gyc567@gmail.com` · Twitter `@EricBlock2100` · 微信 `360369487`
-Telegram https://t.me/fatoshi_block · 频道 https://t.me/cryptochanneleric
-加密情报群 https://t.me/btcgogopen · YouTube `@0XBitFinance` · 博客 `topdigg.com`
+YouTube `@0XBitFinance` · 博客 `topdigg.com`
 
 品牌：**AI Skills 创作小店** · 如需定制化开发，可直接联系 ERIC。

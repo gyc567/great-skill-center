@@ -246,9 +246,6 @@ SKILL.md 里有明确的「写好之后」检查清单：每个事实只说一�
 | 邮箱 | `gyc567@gmail.com` |
 | Twitter | `@EricBlock2100` |
 | 微信 | `360369487` |
-| Telegram | https://t.me/fatoshi_block |
-| Telegram 频道 | https://t.me/cryptochanneleric |
-| 加密情报 TG 群 | https://t.me/btcgogopen |
 | YouTube 频道 | `@0XBitFinance` |
 | 个人技术博客 | `topdigg.com` |
 

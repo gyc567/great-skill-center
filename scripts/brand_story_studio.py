@@ -23,12 +23,12 @@ BRAND = "AI Skills 创作小店"
 
 BANNER = f"""<!-- {BRAND} 分发版 -->
 > 📦 本 Skill 由 **{BRAND}** 整理分发，版权归原作者 konlu 所有（CC BY-NC-SA 4.0）。
-> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487 · Telegram @fatoshi_block
+> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487
 """
 
 BANNER_MD = f"""> 📦 **本 Skill 由 {BRAND} 整理分发**，版权归原作者 konlu 所有。
 > 许可：CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享），**仅供学习研究与非商业创作**。
-> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487 · Telegram @fatoshi_block
+> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487
 """
 
 # 用户可见文案：品牌前缀式替换。保留运行时标识。

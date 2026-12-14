@@ -184,5 +184,5 @@ git add -A && git commit -m "feat: 新增 xxx" && git push ssh-origin main
 
 > **品牌**：AI Skills 创作小店
 > 如需定制化开发，可直接联系 ERIC：gyc567@gmail.com
-> Twitter `@EricBlock2100` · 微信 `360369487` · Telegram https://t.me/fatoshi_block
+> Twitter `@EricBlock2100` · 微信 `360369487`
 > 博客 `topdigg.com`

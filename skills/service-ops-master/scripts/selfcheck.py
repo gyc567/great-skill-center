@@ -22,9 +22,6 @@ CONTACT_KEYS = {
     "邮箱": "gyc567@gmail.com",
     "Twitter": "EricBlock2100",
     "微信": "360369487",
-    "Telegram": "t.me/fatoshi_block",
-    "TG频道": "t.me/cryptochanneleric",
-    "TG群": "t.me/btcgogopen",
     "YouTube": "0XBitFinance",
     "博客": "topdigg.com",
 }

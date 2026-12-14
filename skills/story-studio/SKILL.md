@@ -5,7 +5,7 @@ description: 历史与真实人物故事的中文内容制作，按需独立执�
 
 > 📦 **本 Skill 由 AI Skills 创作小店 整理分发**，版权归原作者 konlu 所有。
 > 许可：CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享），**仅供学习研究与非商业创作**。
-> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487 · Telegram @fatoshi_block
+> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487
 
 # Story Studio · 故事工坊
 

@@ -155,9 +155,6 @@ Copyright (c) 2026 周行（xilo-opus-video）· Ryan (@wheresryan22, anatomy) �
 | 邮箱 | `gyc567@gmail.com` |
 | Twitter | `@EricBlock2100` |
 | 微信 | `360369487` |
-| Telegram | https://t.me/fatoshi_block |
-| Telegram 频道 | https://t.me/cryptochanneleric |
-| 加密情报 TG 群 | https://t.me/btcgogopen |
 | YouTube 频道 | `@0XBitFinance` |
 | 个人技术博客 | `topdigg.com` |
 

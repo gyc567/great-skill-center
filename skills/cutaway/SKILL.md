@@ -8,7 +8,7 @@ description: 从一张参考图生成会自己拆开的 3D 机械拆解动画（
 
 > 📦 **本 Skill 由 AI Skills 创作小店 整理分发**，版权归原作者 Nyxera0x、whaleyxbt 所有。
 > 许可：MIT（可商用、需保留版权声明）。上游：https://github.com/Nyxera0x/cutaway
-> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487 · Telegram @fatoshi_block
+> 如需定制化开发，可直接联系 ERIC —— 邮箱 gyc567@gmail.com · 微信 360369487
 
 ## 这是什么
 
