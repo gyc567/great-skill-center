@@ -14,7 +14,7 @@ Copyright © 2026 gyc567（耳总）。保留未由许可明确授予的权利�
 
 建议署名：
 
-> 基于 personal-ip-master by 耳总（gyc567），<https://github.com/gyc567/personal-ip-master>，采用 CC BY-NC 4.0；已修改／未修改。
+> 基于 personal-ip-master by 耳总（gyc567），<https://github.com/gyc567/great-skill-center>，采用 CC BY-NC 4.0；已修改／未修改。
 
 CC BY-NC 4.0 中的 NonCommercial 指“不主要为了商业优势或金钱报酬”。无法确定用途是否属于非商业时，请先取得书面商业许可。
 

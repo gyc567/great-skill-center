@@ -13,11 +13,11 @@ READMES = [
     "README.zh-TW.md",
 ]
 SHELLS = [
-    "references/shell.zh-CN.md",
-    "references/shell.en.md",
-    "references/shell.ja.md",
-    "references/shell.ko.md",
-    "references/shell.zh-TW.md",
+    "references/launch-zh-CN.md",
+    "references/launch-en.md",
+    "references/launch-ja.md",
+    "references/launch-ko.md",
+    "references/launch-zh-TW.md",
 ]
 CAPABILITIES = {
     "positioning",
@@ -28,7 +28,7 @@ CAPABILITIES = {
     "monetization",
     "onboarding",
 }
-INSTALL = "npx -y skills add erduo1998-cell/ip-strategist -g"
+INSTALL = "npx -y skills add gyc567/great-skill-center -g"
 
 
 class I18nContractTests(unittest.TestCase):
@@ -53,17 +53,17 @@ class I18nContractTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.assertIn(VERSION, text)
                 self.assertIn(INSTALL, text)
-                self.assertIn("--agent codex --skill ip-strategist -y", text.replace("\\\n", " "))
+                self.assertIn("--agent codex --skill personal-ip-master -y", text.replace("\\\n", " "))
                 self.assertIn("--list", text)
                 self.assertIn("CC BY-NC 4.0", text)
                 self.assertIn("](LICENSE)", text)
                 self.assertIn("](NOTICE.md)", text)
                 self.assertIn("](SUPPORT.md)", text)
                 self.assertIn("git pull --ff-only", text)
-                self.assertIn("更新 ip-strategist", text)
+                self.assertIn("更新 personal-ip-master", text)
                 self.assertIn("--agent", text)
-                self.assertIn("assets/ip-strategist-demo.gif", text)
-                self.assertIn("assets/ip-strategist-demo.mp4", text)
+                self.assertIn("assets/personal-ip-master-demo.gif", text)
+                self.assertIn("assets/personal-ip-master-demo.mp4", text)
                 self.assertIn("demo/remotion/", text)
                 self.assertIn('src="assets/wechat-qrcode.jpg"', text)
 
@@ -91,8 +91,8 @@ class I18nContractTests(unittest.TestCase):
         for relative in READMES:
             text = self.read(relative)
             with self.subTest(relative=relative):
-                scoped = text.find("--agent codex --skill ip-strategist -y")
-                all_agents = text.find("-g --all")
+                scoped = text.find("--agent codex --skill personal-ip-master -y")
+                all_agents = text.find("--agent '*'")
                 self.assertGreaterEqual(scoped, 0)
                 self.assertGreater(all_agents, scoped)
 
@@ -101,7 +101,7 @@ class I18nContractTests(unittest.TestCase):
             data = (ROOT / relative).read_bytes()
             text = data.decode("utf-8")
             with self.subTest(relative=relative):
-                limit = 8_000 if relative.endswith("shell.zh-CN.md") else 3_000
+                limit = 8_000 if relative.endswith("launch-zh-CN.md") else 3_000
                 self.assertLessEqual(len(data), limit)
                 self.assertNotIn("task-", text)
                 self.assertNotIn("references/", text)

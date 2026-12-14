@@ -52,7 +52,7 @@ Avoid: changing the archive, adding a face, enlarging the creator so much it com
 - 资产：`personal-ip-master-demo.gif`、`personal-ip-master-demo.mp4`、`personal-ip-master-demo-poster.png`
 - 可复现源码：`demo/remotion/`
 - 渲染引擎：Remotion 4.0.508
-- 生成日期：2026-08-13
+- 生成日期：2026-08-13（原始渲染）；2026-12-14 按本仓库品牌重渲染一次，仅改画面里的产品名文字（`ip-strategist` → `personal-ip-master`），其余内容、动效、配色与数据未改
 - 内容边界：演示中的“12 万播放、80 个涨粉”和档案目标均为虚构数据，不对应真实客户、账号、档案或业绩。
 - 当前叙事：用户表述 → 任务相关档案与数据 → 根因 / 症状 / 待验证假设重判 → 唯一任务胶囊 → 可验证动作；不再把无档案直接交付表现为完整能力。
 - 原创说明：信息架构、视觉系统、动效、文案和代码均为本项目独立制作；没有复制参考项目的动画、终端录屏、配色或布局。

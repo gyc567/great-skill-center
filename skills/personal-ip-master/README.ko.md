@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-TW.md)
 
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-ip--strategist-BBD96B?style=flat-square)](https://skills.sh/gyc567/personal-ip-master) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/personal-ip-master/actions)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-personal--ip--master-BBD96B?style=flat-square)](https://skills.sh/gyc567/great-skill-center) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/great-skill-center/actions)
 
 **Codex, Claude Code 및 Agent Skills를 지원하는 호스트에서 사용할 수 있습니다.** 자연어가 공통 입구이며, 지원 호스트에서는 `/personal-ip-master`도 사용할 수 있습니다.
 
@@ -29,10 +29,10 @@
 
 ```bash
 # 읽기 전용 확인. 호스트 디렉터리에 쓰지 않음
-npx -y skills add gyc567/personal-ip-master --list
+npx -y skills add gyc567/great-skill-center --skill personal-ip-master --list
 
 # Codex에만 설치
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
@@ -89,17 +89,21 @@ v2.2.0은 세 플랫폼의 본인 크리에이터 백엔드에서 댓글 증거�
 권장하는 범위 지정 설치:
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
-CLI가 감지한 모든 Agent에 설치하려는 경우에만 `-g --all`을 사용합니다.
+CLI가 감지한 모든 Agent에 설치하려는 경우에만 `--skill personal-ip-master --agent '*'`을 사용합니다.
 
 Git 호환 설치:
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/gyc567/personal-ip-master.git \
+git clone --filter=blob:none --sparse https://github.com/gyc567/great-skill-center.git \
+  ~/src/great-skill-center
+cd ~/src/great-skill-center
+git sparse-checkout set skills/personal-ip-master
+ln -s ~/src/great-skill-center/skills/personal-ip-master \
   ~/.claude/skills/personal-ip-master
 ```
 
@@ -114,7 +118,7 @@ Agent에게 다음과 같이 말합니다.
 `scripts/ip-update.py`는 공식 저장소만 허용합니다. 잘못된 remote, 로컬 변경, 개인 상태, fast-forward 불가 상태에서는 멈춥니다. Git 수동 절차:
 
 ```bash
-cd ~/.claude/skills/personal-ip-master
+cd ~/src/great-skill-center
 git status --short
 git pull --ff-only
 ```

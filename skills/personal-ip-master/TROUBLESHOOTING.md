@@ -77,7 +77,7 @@ v2.2 的评论证据接入只读取三平台**本人创作者后台**的评论�
 
 ## 7. 更新被安全停止
 
-明确说“更新 personal-ip-master”才会执行 `scripts/ip-update.py`。脚本只更新官方 `gyc567/personal-ip-master`；以下情况停止是预期安全行为：错误 remote、dirty worktree、非 fast-forward、无法识别安装类型。Windows 的安装器管理副本会先解析可执行的 `npx.cmd`；找不到时停止并提示安装或修复 Node.js/npm，而不会猜测命令路径。
+明确说“更新 personal-ip-master”才会执行 `scripts/ip-update.py`。脚本只更新官方 `gyc567/great-skill-center` 中的 `skills/personal-ip-master`；以下情况停止是预期安全行为：错误 remote、dirty worktree、非 fast-forward、无法识别安装类型。Windows 的安装器管理副本会先解析可执行的 `npx.cmd`；找不到时停止并提示安装或修复 Node.js/npm，而不会猜测命令路径。
 
 Git 手动检查：
 
@@ -108,4 +108,4 @@ v2.0.0 起是 CC BY-NC 4.0；v1 已按 MIT 取得的副本保留原权利。用�
 
 ## 仍未解决
 
-请到 [GitHub Issues](https://github.com/gyc567/personal-ip-master/issues) 提供：宿主与版本、安装方式、`VERSION`、可复现步骤、期望与实际行为、已脱敏的错误输出。不要上传私人档案、契约正文、客户身份或凭证。
+请到 [GitHub Issues](https://github.com/gyc567/great-skill-center/issues) 提供：宿主与版本、安装方式、`VERSION`、可复现步骤、期望与实际行为、已脱敏的错误输出。不要上传私人档案、契约正文、客户身份或凭证。

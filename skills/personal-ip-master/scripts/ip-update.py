@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Safely update only the official ip-strategist installation.
+"""Safely update only the official personal-ip-master installation.
 
-Git clones are fast-forwarded only after remote and worktree validation.
-Installer-managed copies are reinstalled only when an official lock entry is
-present.  Manual/ZIP copies receive deterministic replacement instructions.
-User dossier and contract data is never read, moved, or modified.
+This Skill ships inside the official marketplace repository at
+``skills/personal-ip-master``.  Git clones are fast-forwarded only after remote
+and worktree validation.  Installer-managed copies are reinstalled only when an
+official lock entry is present.  Manual/ZIP copies receive deterministic
+replacement instructions.  User dossier and contract data is never read, moved,
+or modified.
 """
 
 import argparse
@@ -15,10 +17,13 @@ import subprocess
 import sys
 
 
-OFFICIAL_SOURCE = "erduo1998-cell/ip-strategist"
-OFFICIAL_REMOTE = "https://github.com/erduo1998-cell/ip-strategist.git"
+OFFICIAL_SOURCE = "gyc567/great-skill-center"
+OFFICIAL_REMOTE = "https://github.com/gyc567/great-skill-center.git"
+SKILL_ID = "personal-ip-master"
+SKILL_SUBPATH = "skills/%s" % SKILL_ID
 INSTALL_COMMAND = (
-    "npx", "-y", "skills", "add", OFFICIAL_SOURCE, "-g", "--all",
+    "npx", "-y", "skills", "add", OFFICIAL_SOURCE, "-g",
+    "--skill", SKILL_ID, "--agent", "*", "-y",
 )
 PRIVATE_NAMES = ("ip-dossier.md", "ip-contracts")
 
@@ -60,21 +65,45 @@ def _private_state_present(install_dir):
     return [name for name in PRIVATE_NAMES if os.path.lexists(os.path.join(install_dir, name))]
 
 
+def _git_root(install_dir):
+    """Locate the Git checkout that owns this installation.
+
+    Accepts the Skill directory itself being a repository root, or the Skill
+    living at ``skills/<id>`` inside the official marketplace repository.
+    Returns ``None`` when neither layout applies.
+    """
+    target = os.path.realpath(install_dir)
+    if os.path.exists(os.path.join(target, ".git")):
+        return target
+    candidate = target
+    for _ in range(3):
+        parent = os.path.dirname(candidate)
+        if parent == candidate:
+            break
+        candidate = parent
+        if not os.path.exists(os.path.join(candidate, ".git")):
+            continue
+        relative = os.path.relpath(target, candidate).replace(os.sep, "/")
+        if relative == SKILL_SUBPATH:
+            return candidate
+    return None
+
+
 def _git_install(install_dir, runner):
-    root = _run(("git", "rev-parse", "--show-toplevel"), install_dir, runner)
-    if os.path.realpath(root) != os.path.realpath(install_dir):
-        raise UpdateError("安装目录不是独立 Git 仓库根，已停止更新")
-    remote = _run(("git", "remote", "get-url", "origin"), install_dir, runner)
+    root = _git_root(install_dir)
+    if root is None:
+        raise UpdateError("安装目录不在官方仓库的 %s 路径下，已停止更新" % SKILL_SUBPATH)
+    remote = _run(("git", "remote", "get-url", "origin"), root, runner)
     if normalize_remote(remote) != OFFICIAL_SOURCE.lower():
         raise UpdateError("origin 不是官方 %s，已停止更新" % OFFICIAL_SOURCE)
-    dirty = _run(("git", "status", "--porcelain", "--untracked-files=all"), install_dir, runner)
+    dirty = _run(("git", "status", "--porcelain", "--untracked-files=all"), root, runner)
     if dirty:
         raise UpdateError("工作树有本地修改或未跟踪文件，已停止更新；请先自行备份或提交")
-    branch = _run(("git", "symbolic-ref", "--quiet", "--short", "HEAD"), install_dir, runner)
-    _run(("git", "fetch", "--prune", "origin", branch), install_dir, runner)
+    branch = _run(("git", "symbolic-ref", "--quiet", "--short", "HEAD"), root, runner)
+    _run(("git", "fetch", "--prune", "origin", branch), root, runner)
     counts = _run(
         ("git", "rev-list", "--left-right", "--count", "HEAD...origin/%s" % branch),
-        install_dir, runner,
+        root, runner,
     ).split()
     if len(counts) != 2 or not all(part.isdigit() for part in counts):
         raise UpdateError("无法确认本地与官方分支的 fast-forward 关系")
@@ -82,7 +111,7 @@ def _git_install(install_dir, runner):
     if ahead:
         raise UpdateError("本地分支包含官方没有的提交，已停止更新")
     if behind:
-        _run(("git", "merge", "--ff-only", "origin/%s" % branch), install_dir, runner)
+        _run(("git", "merge", "--ff-only", "origin/%s" % branch), root, runner)
         status = "updated"
     else:
         status = "current"
@@ -130,7 +159,7 @@ def _official_lock(lockfiles):
                 payload = json.load(handle)
         except (OSError, UnicodeDecodeError, ValueError):
             continue
-        entry = payload.get("skills", {}).get("ip-strategist", {})
+        entry = payload.get("skills", {}).get(SKILL_ID, {})
         if str(entry.get("source", "")).lower() == OFFICIAL_SOURCE.lower():
             return path
     return None
@@ -174,14 +203,14 @@ def update_installation(install_dir, runner=subprocess.run, lockfile=None):
             "安装目录内发现私人状态（%s）；为避免覆盖已停止。请先移出并备份。"
             % ", ".join(private)
         )
-    if os.path.isdir(os.path.join(install_dir, ".git")):
+    if _git_root(install_dir) is not None:
         return _git_install(install_dir, runner)
     return _non_git_install(install_dir, runner, lockfile)
 
 
 def main(argv=None):
     default_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    parser = argparse.ArgumentParser(description="安全更新官方 ip-strategist 副本。")
+    parser = argparse.ArgumentParser(description="安全更新官方 personal-ip-master 副本。")
     parser.add_argument("install_dir", nargs="?", default=default_dir, help="Skill 安装目录")
     args = parser.parse_args(argv)
     try:
@@ -196,7 +225,7 @@ def main(argv=None):
     if result["status"] == "current":
         print("[完成] 已是官方最新版本。")
     else:
-        print("[完成] ip-strategist 已安全更新。")
+        print("[完成] personal-ip-master 已安全更新。")
     print("请新建会话使用新版；当前会话不会自动重载 Skill。")
     return 0
 

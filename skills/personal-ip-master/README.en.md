@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-TW.md)
 
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-ip--strategist-BBD96B?style=flat-square)](https://skills.sh/gyc567/personal-ip-master) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/personal-ip-master/actions)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-personal--ip--master-BBD96B?style=flat-square)](https://skills.sh/gyc567/great-skill-center) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/great-skill-center/actions)
 
 **For Codex, Claude Code, and other hosts that support Agent Skills.** Natural language is the universal entry point; `/personal-ip-master` also works where named Skill invocation is supported.
 
@@ -32,13 +32,13 @@ First use builds a six-part private dossier covering goals, real experience and 
 List the repository's Skills without writing to any host directory:
 
 ```bash
-npx -y skills add gyc567/personal-ip-master --list
+npx -y skills add gyc567/great-skill-center --skill personal-ip-master --list
 ```
 
 Install to Codex only:
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
@@ -125,17 +125,21 @@ v2.2.0 adds local-only comment evidence from the creator's own backend on three 
 Recommended, scoped installation:
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
-Common Agent names are `codex` and `claude-code`. Use `--list` first for read-only discovery. Use `-g --all` only when you explicitly want every Agent detected by the CLI.
+Common Agent names are `codex` and `claude-code`. Use `--list` first for read-only discovery. Use `--skill personal-ip-master --agent '*'` only when you explicitly want every Agent detected by the CLI.
 
 Git fallback for Claude Code:
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/gyc567/personal-ip-master.git \
+git clone --filter=blob:none --sparse https://github.com/gyc567/great-skill-center.git \
+  ~/src/great-skill-center
+cd ~/src/great-skill-center
+git sparse-checkout set skills/personal-ip-master
+ln -s ~/src/great-skill-center/skills/personal-ip-master \
   ~/.claude/skills/personal-ip-master
 ```
 
@@ -154,7 +158,7 @@ The entry point calls `scripts/ip-update.py`. It accepts only the official repos
 Manual Git fallback:
 
 ```bash
-cd ~/.claude/skills/personal-ip-master
+cd ~/src/great-skill-center
 git status --short
 git pull --ff-only
 ```

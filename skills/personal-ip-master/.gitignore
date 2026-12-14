@@ -38,3 +38,5 @@ integrations/*/node_modules/
 !tests/fixtures/sample-workspace/ip-contracts/
 !tests/fixtures/sample-workspace/ip-contracts/**
 !tests/fixtures/dossier-first-confirmed/ip-dossier.md
+!tests/fixtures/onboarding-resume/ip-dossier.md
+!tests/fixtures/onboarding-missing-main-action/ip-dossier.md

@@ -4,7 +4,7 @@
 
 ## 社区支持
 
-非商业使用不需要购买咨询。遇到问题请先查 [TROUBLESHOOTING.md](TROUBLESHOOTING.md) 和 [CHANGELOG.md](CHANGELOG.md)；可复现的缺陷、文档错误和安装问题请到 [GitHub Issues](https://github.com/gyc567/personal-ip-master/issues) 提交，勿附私人档案、客户数据或凭证。
+非商业使用不需要购买咨询。遇到问题请先查 [TROUBLESHOOTING.md](TROUBLESHOOTING.md) 和 [CHANGELOG.md](CHANGELOG.md)；可复现的缺陷、文档错误和安装问题请到 [GitHub Issues](https://github.com/gyc567/great-skill-center/issues) 提交，勿附私人档案、客户数据或凭证。
 
 ## 种子会员（可选）
 

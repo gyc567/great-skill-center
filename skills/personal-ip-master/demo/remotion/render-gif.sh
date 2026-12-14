@@ -2,8 +2,8 @@
 set -eu
 
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-input_file="$project_dir/../../assets/ip-strategist-demo.mp4"
-output_file="$project_dir/../../assets/ip-strategist-demo.gif"
+input_file="$project_dir/../../assets/personal-ip-master-demo.mp4"
+output_file="$project_dir/../../assets/personal-ip-master-demo.gif"
 
 if ! command -v ffmpeg >/dev/null 2>&1; then
   echo "ffmpeg is required to generate the README GIF." >&2

@@ -9,7 +9,7 @@
 - 需要 1v1 IP 定位诊断、瓶颈突破或复盘归因：这是现有的独立作者咨询服务，可通过 [服务咨询](https://erduo.art/site/business) 联系作者评估范围与报价；也可查看仓库 `SUPPORT.md` 中的微信二维码。
 - 需要远程安装、工程代排查、一对一代做或其他定制交付：给 [服务咨询](https://erduo.art/site/business)，由作者确认是否承接、范围与报价。种子会员的文字答疑不包含这些服务，不声称可直接下单或必定承接。
 - 问商业用途：先按本仓库 `LICENSE`、`NOTICE.md` 和 `SUPPORT.md` 回答。v2 按 CC BY-NC 4.0 发布，商业使用须另行书面授权。购买会员、咨询或其他服务不自动取得商业许可，获得许可也不自动包含服务。
-- 可复现缺陷仍可提交 [GitHub Issues](https://github.com/gyc567/personal-ip-master/issues)，无需购买会员；不要附私人档案、客户数据或凭证。
+- 可复现缺陷仍可提交 [GitHub Issues](https://github.com/gyc567/great-skill-center/issues)，无需购买会员；不要附私人档案、客户数据或凭证。
 
 ## 推荐方式
 

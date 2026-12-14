@@ -13,14 +13,14 @@ class TestShellContract(unittest.TestCase):
     def test_five_shell_locales_exist_and_stay_short(self):
         locales = ["zh-CN", "en", "ja", "ko", "zh-TW"]
         for locale in locales:
-            path = ROOT / "references" / f"shell.{locale}.md"
+            path = ROOT / "references" / f"launch-{locale}.md"
             with self.subTest(locale=locale):
                 self.assertTrue(path.is_file())
                 limit = 8_000 if locale == "zh-CN" else 2_500
                 self.assertLessEqual(path.stat().st_size, limit)
 
     def test_zh_cn_shell_explains_the_complete_concept_map(self):
-        text = read("references/shell.zh-CN.md")
+        text = read("references/launch-zh-CN.md")
         for concept in [
             "四相",
             "四阶段",
@@ -57,7 +57,7 @@ class TestShellContract(unittest.TestCase):
 
     def test_shell_teaches_real_task_and_single_step(self):
         corpus = "\n".join(
-            read(f"references/shell.{locale}.md")
+            read(f"references/launch-{locale}.md")
             for locale in ["zh-CN", "en", "ja", "ko", "zh-TW"]
         )
         self.assertIn("根因、症狀或待驗證假設", corpus)
@@ -110,7 +110,7 @@ class TestShellContract(unittest.TestCase):
 
     def test_update_route_requires_explicit_request(self):
         text = read("SKILL.md")
-        self.assertIn("用户明确要求“更新 ip-strategist”", text)
+        self.assertIn("用户明确要求“更新 personal-ip-master”", text)
         self.assertIn("ip-update.py", text)
         self.assertIn("只问版本或更新内容时不执行", text)
         self.assertIn("成功后提示新建会话", text)
@@ -132,11 +132,11 @@ class TestShellContract(unittest.TestCase):
 
     def test_shells_request_consent_before_the_first_onboarding_question(self):
         shells = {
-            "references/shell.zh-CN.md": ("是否同意", "为什么现在做 IP"),
-            "references/shell.zh-TW.md": ("是否同意", "為什麼現在做 IP"),
-            "references/shell.en.md": ("Do you consent", "why build an IP now"),
-            "references/shell.ja.md": ("同意しますか", "なぜ今 IP を始めるのか"),
-            "references/shell.ko.md": ("동의하시나요", "왜 지금 IP를 만들려는가"),
+            "references/launch-zh-CN.md": ("是否同意", "为什么现在做 IP"),
+            "references/launch-zh-TW.md": ("是否同意", "為什麼現在做 IP"),
+            "references/launch-en.md": ("Do you consent", "why build an IP now"),
+            "references/launch-ja.md": ("同意しますか", "なぜ今 IP を始めるのか"),
+            "references/launch-ko.md": ("동의하시나요", "왜 지금 IP를 만들려는가"),
         }
         for relative, (consent, first_question) in shells.items():
             with self.subTest(relative=relative):

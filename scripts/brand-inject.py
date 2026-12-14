@@ -25,6 +25,11 @@ import sys
 START = "<!-- ERIC-AUTHOR-INFO:START -->"
 END = "<!-- ERIC-AUTHOR-INFO:END -->"
 
+# SKILL.md 跳过名单：这些 Skill 的 SKILL.md 有硬性契约，
+# 注入 author 字段或末尾作者块会破坏它（frontmatter 只能有 name/description，
+# 且整文件字节数有上限），README 仍照常注入。
+SKILL_MD_EXCLUDE = {"personal-ip-master"}
+
 AUTHOR_BLOCK = """<!-- ERIC-AUTHOR-INFO:START -->
 ---
 
@@ -143,11 +148,14 @@ def main():
                     if os.path.isdir(os.path.join(root, d)))
 
     n_skill = n_readme = n_sub = 0
+    n_skipped = 0
     for s in skills:
         sd = os.path.join(root, s)
         smd = os.path.join(sd, "SKILL.md")
         if os.path.exists(smd):
-            if process_skill(smd, args.dry_run):
+            if s in SKILL_MD_EXCLUDE:
+                n_skipped += 1
+            elif process_skill(smd, args.dry_run):
                 n_skill += 1
         # README（任意层级）
         for r, dirs, files in os.walk(sd):
@@ -167,7 +175,8 @@ def main():
 
     mode = "DRY-RUN" if args.dry_run else "已写入"
     print(f"[{mode}] SKILL.md: {n_skill}  README: {n_readme}  子文件: {n_sub}")
-    print(f"共处理 {len(skills)} 个 skill 目录")
+    print(f"共处理 {len(skills)} 个 skill 目录"
+          + (f"（SKILL.md 跳过 {n_skipped} 个）" if n_skipped else ""))
     return 0
 
 

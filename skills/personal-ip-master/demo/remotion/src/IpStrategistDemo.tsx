@@ -60,7 +60,7 @@ const Wordmark: React.FC = () => (
     >
       ip
     </div>
-    <div style={{fontWeight: 800, fontSize: 25, letterSpacing: -0.7}}>ip-strategist</div>
+    <div style={{fontWeight: 800, fontSize: 25, letterSpacing: -0.7}}>personal-ip-master</div>
   </div>
 );
 
@@ -453,7 +453,7 @@ export const IpStrategistDemo: React.FC = () => {
         }}
       >
         <span>用户表述 → 档案与数据 → 问题重判 → 唯一胶囊 → 交付</span>
-        <span style={{color: COLORS.green}}>ip-strategist v2</span>
+        <span style={{color: COLORS.green}}>personal-ip-master v2</span>
       </div>
     </AbsoluteFill>
   );

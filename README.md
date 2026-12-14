@@ -166,7 +166,7 @@ GEO（生成式引擎优化）全链路、竞品情报、关键词研究、爆�
 | `asset-trace` | 执行财产速查 — 律师向财产线索检索，34 线渠道矩阵 + 查全度核对表 + 调查令清单 | ¥29.9 |
 | `industry-profit-pool-research` | 行业利润池研究 — 定位收入/利润集中点 + 外部进入权 7 维过滤 | ¥29.9 |
 | `company-value-chain-review` | 企业价值链复盘 — 这家靠什么活 + 价值如何变成现金 | ¥19.9 |
-| `personal-ip-master` | AI 个人 IP 打造大师 — 人设 / 内容 / 变现全链路 | ¥39.9 |
+| `personal-ip-master` | AI 个人 IP 打造大师 — 人设 / 内容 / 变现全链路（CC BY-NC 4.0） | 非商用 |
 | `interview-100` | 面试题库 | — |
 | `weekly-report-template` | 周报模板 | — |
 | `sales-brain` / `sales-ops` / `remote-dispatch` | 销售脑 / 销售运营 / 远程任务调度 | ¥9.9 |
@@ -259,6 +259,7 @@ great-skill-center/
 | Skill | 许可 | 作者 |
 |---|---|---|
 | `story-studio` | CC BY-NC-SA 4.0 | konlu |
+| `personal-ip-master` | CC BY-NC 4.0 | 耳总（gyc567） |
 
 这类 Skill 的定价列标记为「非商用」，**不会在 SkillPay 上架**。若需商业使用，
 必须事先取得原作者书面授权。

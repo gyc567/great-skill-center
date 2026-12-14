@@ -6,9 +6,9 @@
 
 <p>
   <a href="VERSION"><img alt="Version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square"></a>
-  <a href="https://skills.sh/gyc567/personal-ip-master"><img alt="skills.sh" src="https://img.shields.io/badge/skills.sh-ip--strategist-BBD96B?style=flat-square"></a>
+  <a href="https://skills.sh/gyc567/great-skill-center"><img alt="skills.sh" src="https://img.shields.io/badge/skills.sh-personal--ip--master-BBD96B?style=flat-square"></a>
   <a href="LICENSE"><img alt="CC BY-NC 4.0" src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square"></a>
-  <a href="https://github.com/gyc567/personal-ip-master/actions"><img alt="CI" src="https://img.shields.io/badge/CI-verified-286A51?style=flat-square"></a>
+  <a href="https://github.com/gyc567/great-skill-center/actions"><img alt="CI" src="https://img.shields.io/badge/CI-verified-286A51?style=flat-square"></a>
 </p>
 
 **支持 Codex、Claude Code，以及其他支持 Agent Skills 的宿主。** 自然语言是通用入口；宿主支持时也可以使用 `/personal-ip-master`。
@@ -37,13 +37,13 @@
 先查看可安装的 Skill，不写任何宿主目录：
 
 ```bash
-npx -y skills add gyc567/personal-ip-master --list
+npx -y skills add gyc567/great-skill-center --skill personal-ip-master --list
 ```
 
 只安装到 Codex：
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
@@ -134,7 +134,7 @@ v2.2.0 增加仅在本机运行的三平台本人创作者后台评论证据接�
 指定宿主安装，避免误写其他 Agent：
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
@@ -143,7 +143,8 @@ npx -y skills add gyc567/personal-ip-master -g \
 如果你明确希望写入 CLI 检测到的全部 Agent，才使用：
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g --all
+npx -y skills add gyc567/great-skill-center -g \
+  --skill personal-ip-master --agent '*' -y
 ```
 
 ### Git 兼容安装
@@ -152,7 +153,11 @@ npx -y skills add gyc567/personal-ip-master -g --all
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/gyc567/personal-ip-master.git \
+git clone --filter=blob:none --sparse https://github.com/gyc567/great-skill-center.git \
+  ~/src/great-skill-center
+cd ~/src/great-skill-center
+git sparse-checkout set skills/personal-ip-master
+ln -s ~/src/great-skill-center/skills/personal-ip-master \
   ~/.claude/skills/personal-ip-master
 ```
 
@@ -171,7 +176,7 @@ git clone https://github.com/gyc567/personal-ip-master.git \
 Git 安装的手动兜底：
 
 ```bash
-cd ~/.claude/skills/personal-ip-master
+cd ~/src/great-skill-center
 git status --short
 git pull --ff-only
 ```

@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-TW.md)
 
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-ip--strategist-BBD96B?style=flat-square)](https://skills.sh/gyc567/personal-ip-master) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/personal-ip-master/actions)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-personal--ip--master-BBD96B?style=flat-square)](https://skills.sh/gyc567/great-skill-center) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/great-skill-center/actions)
 
 **Codex、Claude Code、そのほか Agent Skills 対応ホストで利用できます。** 自然言語が共通入口です。対応ホストでは `/personal-ip-master` も使えます。
 
@@ -29,10 +29,10 @@
 
 ```bash
 # 読み取りだけ。ホストには書き込まない
-npx -y skills add gyc567/personal-ip-master --list
+npx -y skills add gyc567/great-skill-center --skill personal-ip-master --list
 
 # Codex のみにインストール
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
@@ -89,17 +89,21 @@ v2.2.0 は三つのプラットフォームにある本人クリエイターの�
 対象ホストを限定する推奨コマンド：
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
-CLI が検出した全 Agent へ明示的に入れたい場合だけ `-g --all` を使います。
+CLI が検出した全 Agent へ明示的に入れたい場合だけ `--skill personal-ip-master --agent '*'` を使います。
 
 Git 互換インストール：
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/gyc567/personal-ip-master.git \
+git clone --filter=blob:none --sparse https://github.com/gyc567/great-skill-center.git \
+  ~/src/great-skill-center
+cd ~/src/great-skill-center
+git sparse-checkout set skills/personal-ip-master
+ln -s ~/src/great-skill-center/skills/personal-ip-master \
   ~/.claude/skills/personal-ip-master
 ```
 
@@ -114,7 +118,7 @@ Agent に次のように伝えます。
 `scripts/ip-update.py` は公式リポジトリだけを受け付けます。誤った remote、ローカル変更、私的状態、fast-forward 不可なら停止します。Git の手動手順：
 
 ```bash
-cd ~/.claude/skills/personal-ip-master
+cd ~/src/great-skill-center
 git status --short
 git pull --ff-only
 ```

@@ -37,10 +37,10 @@ class ReleaseContractTests(unittest.TestCase):
 
     def test_openai_metadata_matches_unified_entry(self):
         text = self.read("agents/openai.yaml")
-        self.assertRegex(text, r'(?m)^\s*display_name: ".*ip-strategist.*"$')
+        self.assertRegex(text, r'(?m)^\s*display_name: ".*personal-ip-master.*"$')
         self.assertRegex(text, r'(?m)^\s*short_description: ".{25,64}"$')
         self.assertIn("default_prompt:", text)
-        self.assertIn("$ip-strategist", text)
+        self.assertIn("$personal-ip-master", text)
 
     def test_license_is_unmodified_cc_by_nc_legal_code(self):
         text = self.read("LICENSE")
@@ -121,9 +121,9 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn("表层症状", source)
         self.assertNotRegex(source, r"https?://|fetch\(|Math\.random")
         expected = {
-            "assets/ip-strategist-demo.gif": 1_500_000,
-            "assets/ip-strategist-demo.mp4": 2_000_000,
-            "assets/ip-strategist-demo-poster.png": 500_000,
+            "assets/personal-ip-master-demo.gif": 1_500_000,
+            "assets/personal-ip-master-demo.mp4": 2_000_000,
+            "assets/personal-ip-master-demo-poster.png": 500_000,
         }
         for relative, limit in expected.items():
             path = ROOT / relative

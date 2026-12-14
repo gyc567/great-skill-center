@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [繁體中文](README.zh-TW.md)
 
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-ip--strategist-BBD96B?style=flat-square)](https://skills.sh/gyc567/personal-ip-master) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/personal-ip-master/actions)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-286A51?style=flat-square)](VERSION) [![skills.sh](https://img.shields.io/badge/skills.sh-personal--ip--master-BBD96B?style=flat-square)](https://skills.sh/gyc567/great-skill-center) [![CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-E26D4A?style=flat-square)](LICENSE) [![CI](https://img.shields.io/badge/CI-verified-286A51?style=flat-square)](https://github.com/gyc567/great-skill-center/actions)
 
 **支援 Codex、Claude Code 與其他支援 Agent Skills 的宿主。** 自然語言是通用入口；宿主支援時也可使用 `/personal-ip-master`。
 
@@ -29,10 +29,10 @@
 
 ```bash
 # 只讀查看，不寫入宿主
-npx -y skills add gyc567/personal-ip-master --list
+npx -y skills add gyc567/great-skill-center --skill personal-ip-master --list
 
 # 只安裝到 Codex
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
@@ -89,17 +89,21 @@ v2.2.0 新增只在本機運行的三平台本人創作者後台留言證據接�
 建議限定宿主：
 
 ```bash
-npx -y skills add gyc567/personal-ip-master -g \
+npx -y skills add gyc567/great-skill-center -g \
   --agent codex --skill personal-ip-master -y
 ```
 
-只有明確要安裝到 CLI 偵測到的全部 Agent 時才用 `-g --all`。
+只有明確要安裝到 CLI 偵測到的全部 Agent 時才用 `--skill personal-ip-master --agent '*'`。
 
 Git 相容安裝：
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/gyc567/personal-ip-master.git \
+git clone --filter=blob:none --sparse https://github.com/gyc567/great-skill-center.git \
+  ~/src/great-skill-center
+cd ~/src/great-skill-center
+git sparse-checkout set skills/personal-ip-master
+ln -s ~/src/great-skill-center/skills/personal-ip-master \
   ~/.claude/skills/personal-ip-master
 ```
 
@@ -114,7 +118,7 @@ git clone https://github.com/gyc567/personal-ip-master.git \
 `scripts/ip-update.py` 只接受官方倉庫；遇到錯誤 remote、本地修改、私人狀態或無法 fast-forward 時會停止。Git 手動備援：
 
 ```bash
-cd ~/.claude/skills/personal-ip-master
+cd ~/src/great-skill-center
 git status --short
 git pull --ff-only
 ```

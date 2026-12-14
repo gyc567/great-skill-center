@@ -47,7 +47,7 @@ class FakeRunner:
 class TestIpUpdate(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp(prefix="ip-update-test-")
-        self.install = os.path.join(self.root, "ip-strategist")
+        self.install = os.path.join(self.root, "personal-ip-master")
         os.makedirs(self.install)
 
     def tearDown(self):
@@ -59,14 +59,14 @@ class TestIpUpdate(unittest.TestCase):
     def _lock(self, source=ip_update.OFFICIAL_SOURCE):
         path = os.path.join(self.root, "skills-lock.json")
         with open(path, "w", encoding="utf-8") as handle:
-            json.dump({"version": 1, "skills": {"ip-strategist": {"source": source}}}, handle)
+            json.dump({"version": 1, "skills": {ip_update.SKILL_ID: {"source": source}}}, handle)
         return path
 
     def _global_lock(self, source=ip_update.OFFICIAL_SOURCE):
         path = os.path.join(self.root, ".agents", ".skill-lock.json")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as handle:
-            json.dump({"version": 1, "skills": {"ip-strategist": {"source": source}}}, handle)
+            json.dump({"version": 1, "skills": {ip_update.SKILL_ID: {"source": source}}}, handle)
         return path
 
     def _commands(self, runner):
@@ -92,7 +92,7 @@ class TestIpUpdate(unittest.TestCase):
 
     def test_remote_mismatch_stops_before_fetch(self):
         self._make_git()
-        runner = FakeRunner(self.install, remote="https://github.com/attacker/ip-strategist.git")
+        runner = FakeRunner(self.install, remote="https://github.com/attacker/great-skill-center.git")
         with self.assertRaisesRegex(ip_update.UpdateError, "不是官方"):
             ip_update.update_installation(self.install, runner=runner)
         self.assertFalse(any(command[:2] == ["git", "fetch"] for command in self._commands(runner)))
@@ -119,7 +119,7 @@ class TestIpUpdate(unittest.TestCase):
         self._assert_installer_called(runner)
 
     def test_non_git_unverified_copy_degrades_to_manual_instructions(self):
-        lockfile = self._lock("someone-else/ip-strategist")
+        lockfile = self._lock("someone-else/great-skill-center")
         runner = FakeRunner(self.install)
         result = ip_update.update_installation(self.install, runner=runner, lockfile=lockfile)
         self.assertFalse(result["ok"])
@@ -136,7 +136,7 @@ class TestIpUpdate(unittest.TestCase):
         self.assertEqual(runner.calls, [])
 
     def test_global_skills_cli_lock_is_discovered_for_agents_install(self):
-        install = os.path.join(self.root, ".agents", "skills", "ip-strategist")
+        install = os.path.join(self.root, ".agents", "skills", "personal-ip-master")
         os.makedirs(install)
         lockfile = self._global_lock()
         runner = FakeRunner(install)
@@ -146,7 +146,7 @@ class TestIpUpdate(unittest.TestCase):
         self._assert_installer_called(runner)
 
     def test_windows_managed_install_discovers_global_lock_candidate(self):
-        install = r"C:\Users\lygit\.agents\skills\ip-strategist"
+        install = r"C:\Users\lygit\.agents\skills\personal-ip-master"
         candidates = ip_update._lock_candidates(install, path_module=ntpath)
         expected = ntpath.normpath(r"C:\Users\lygit\.agents\.skill-lock.json")
         normalized = [ntpath.normpath(path) for path in candidates]
@@ -198,11 +198,55 @@ class TestIpUpdate(unittest.TestCase):
 
     def test_remote_normalization_supports_https_and_ssh_only_for_official(self):
         self.assertEqual(ip_update.normalize_remote(ip_update.OFFICIAL_REMOTE), ip_update.OFFICIAL_SOURCE)
-        self.assertEqual(ip_update.normalize_remote("git@github.com:erduo1998-cell/ip-strategist.git"), ip_update.OFFICIAL_SOURCE)
-        self.assertEqual(ip_update.normalize_remote("ssh://git@github.com/erduo1998-cell/ip-strategist.git"), ip_update.OFFICIAL_SOURCE)
-        self.assertNotEqual(ip_update.normalize_remote("http://github.com/erduo1998-cell/ip-strategist.git"), ip_update.OFFICIAL_SOURCE)
-        self.assertNotEqual(ip_update.normalize_remote("git://github.com/erduo1998-cell/ip-strategist.git"), ip_update.OFFICIAL_SOURCE)
-        self.assertNotEqual(ip_update.normalize_remote("https://example.com/erduo1998-cell/ip-strategist.git"), ip_update.OFFICIAL_SOURCE)
+        self.assertEqual(ip_update.normalize_remote("git@github.com:gyc567/great-skill-center.git"), ip_update.OFFICIAL_SOURCE)
+        self.assertEqual(ip_update.normalize_remote("ssh://git@github.com/gyc567/great-skill-center.git"), ip_update.OFFICIAL_SOURCE)
+        self.assertNotEqual(ip_update.normalize_remote("http://github.com/gyc567/great-skill-center.git"), ip_update.OFFICIAL_SOURCE)
+        self.assertNotEqual(ip_update.normalize_remote("git://github.com/gyc567/great-skill-center.git"), ip_update.OFFICIAL_SOURCE)
+        self.assertNotEqual(ip_update.normalize_remote("https://example.com/gyc567/great-skill-center.git"), ip_update.OFFICIAL_SOURCE)
+
+
+    def test_install_command_targets_the_marketplace_repository_and_this_skill(self):
+        self.assertEqual(ip_update.OFFICIAL_SOURCE, "gyc567/great-skill-center")
+        self.assertEqual(ip_update.SKILL_ID, "personal-ip-master")
+        self.assertEqual(ip_update.SKILL_SUBPATH, "skills/personal-ip-master")
+        self.assertIn("--skill", ip_update.INSTALL_COMMAND)
+        self.assertIn(ip_update.SKILL_ID, ip_update.INSTALL_COMMAND)
+        self.assertNotIn("--all", ip_update.INSTALL_COMMAND)
+
+    def test_skill_subdirectory_of_official_repo_fast_forwards_at_repo_root(self):
+        repo = os.path.join(self.root, "great-skill-center")
+        install = os.path.join(repo, "skills", ip_update.SKILL_ID)
+        os.makedirs(install)
+        os.mkdir(os.path.join(repo, ".git"))
+        runner = FakeRunner(repo, counts="0 2")
+        result = ip_update.update_installation(install, runner=runner)
+        self.assertEqual(result["install_type"], "git")
+        self.assertEqual(result["status"], "updated")
+        self.assertIn(["git", "merge", "--ff-only", "origin/main"], self._commands(runner))
+        merge_call = [call for call in runner.calls if call[0][:2] == ["git", "merge"]][0]
+        self.assertEqual(os.path.realpath(merge_call[1]), os.path.realpath(repo))
+
+    def test_directory_outside_official_subpath_is_not_updated_as_git(self):
+        repo = os.path.join(self.root, "great-skill-center")
+        install = os.path.join(repo, "skills", "some-other-skill")
+        os.makedirs(install)
+        os.mkdir(os.path.join(repo, ".git"))
+        self.assertIsNone(ip_update._git_root(install))
+        runner = FakeRunner(repo, counts="0 2")
+        result = ip_update.update_installation(install, runner=runner, lockfile=self._lock())
+        self.assertNotEqual(result["install_type"], "git")
+        self.assertFalse(any(command[:2] == ["git", "merge"] for command in self._commands(runner)))
+        self.assertFalse(any(command[:2] == ["git", "fetch"] for command in self._commands(runner)))
+
+    def test_non_official_remote_in_marketplace_layout_stops_before_fetch(self):
+        repo = os.path.join(self.root, "great-skill-center")
+        install = os.path.join(repo, "skills", ip_update.SKILL_ID)
+        os.makedirs(install)
+        os.mkdir(os.path.join(repo, ".git"))
+        runner = FakeRunner(repo, remote="https://github.com/attacker/great-skill-center.git")
+        with self.assertRaisesRegex(ip_update.UpdateError, "不是官方"):
+            ip_update.update_installation(install, runner=runner)
+        self.assertFalse(any(command[:2] == ["git", "fetch"] for command in self._commands(runner)))
 
 
 if __name__ == "__main__":

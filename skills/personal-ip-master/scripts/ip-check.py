@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""ip-strategist 状态一致性校验工具（零依赖，仅用 Python3 标准库）。
+"""personal-ip-master 状态一致性校验工具（零依赖，仅用 Python3 标准库）。
 
-扫工作目录下的 ip-strategist 状态文件，报告三类问题：
+扫工作目录下的 personal-ip-master 状态文件，报告三类问题：
   1. 契约状态一致性：过期待复盘、疑似漏回填实际发布日、状态非法值、
      状态-日期字段联动违规（含 已废弃 终态识别）。
   2. 档案 schema_version 与模板是否一致。
@@ -861,7 +861,7 @@ def run_checks(workdir, overdue_days, skill_dir=None):
 
 def print_report(problems, stats, workdir, overdue_days):
     print("=" * 60)
-    print("ip-strategist 状态一致性校验")
+    print("personal-ip-master 状态一致性校验")
     print("工作目录：%s" % os.path.abspath(workdir))
     print("逾期天数 N=%d（待发布超 N 天未回填 = 疑似漏回填）" % overdue_days)
     if stats.get("template_dossier"):
@@ -897,7 +897,7 @@ def print_report(problems, stats, workdir, overdue_days):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="ip-strategist 状态一致性校验工具（零依赖）。",
+        description="personal-ip-master 状态一致性校验工具（零依赖）。",
         epilog="检查契约状态机、档案 schema_version、契约索引区一致性；可安全重建索引。\n"
                "退出码：0=正常/仅提醒，1=有警告，2=有错误，3=参数错误。",
         formatter_class=argparse.RawDescriptionHelpFormatter,
