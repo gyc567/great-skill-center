@@ -247,6 +247,38 @@ def check_eric(rep):
             rep.warn("contact", "README 缺少 ERIC 联系方式/署名", d.relative_to(REPO))
 
 
+SKIP_DIRS = {"node_modules", "__pycache__", ".venv", "venv", "env", ".git", "out", "dist"}
+
+
+def check_python_syntax(rep):
+    """随仓库分发的 Python 脚本必须能编译 —— 语法错误等于用户拿到就崩。
+
+    背景（真实返工）：anbeime/paper-analysis-assistant 的 f-string 表达式里带了
+    反斜杠（Python 3.12 之前直接 SyntaxError），anbeime/video-recreation 的 try
+    块丢失导致缩进错位 —— 两者都过得了凭据扫描和 frontmatter 检查，只有真跑起来
+    才炸。按 PROJECT_RULES §5「可机械判定的，绝不靠人眼」，这里直接编译一遍。
+    """
+    files = []
+    for base in (SKILLS, REPO / "scripts"):
+        if not base.is_dir():
+            continue
+        for p in base.rglob("*.py"):
+            if SKIP_DIRS & set(p.parts):
+                continue
+            files.append(p)
+    for p in sorted(files):
+        try:
+            compile(p.read_bytes(), str(p), "exec")
+        except SyntaxError as exc:
+            rep.err(
+                "syntax",
+                "Python 语法错误（第 %s 行）：%s" % (exc.lineno or "?", exc.msg),
+                p.relative_to(REPO),
+            )
+        except ValueError as exc:
+            rep.err("syntax", "Python 源码无效：%s" % exc, p.relative_to(REPO))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fix", action="store_true", help="自动修复能修的（README 计数）")
@@ -265,6 +297,7 @@ def main():
     check_credentials(rep)
     check_license(rep)
     check_eric(rep)
+    check_python_syntax(rep)
     check_sync(rep)
 
     if not args.quiet:

@@ -10,7 +10,10 @@ import base64
 import json
 import requests
 from typing import List, Dict, Any, Optional
-from .error_handler import retry_on_failure, ErrorLogger, safe_execute, global_error_logger
+try:  # 兼容「作为包导入」和「直接 python scripts/xxx.py 运行」两种方式
+    from .error_handler import retry_on_failure, ErrorLogger, safe_execute, global_error_logger
+except ImportError:  # 直接以脚本方式运行时没有包上下文
+    from error_handler import retry_on_failure, ErrorLogger, safe_execute, global_error_logger
 
 
 def encode_image_to_base64(image_path: str) -> str:
@@ -27,7 +30,7 @@ def encode_image_to_base64(image_path: str) -> str:
         return base64.b64encode(image_file.read()).decode('utf-8')
 
 
-@retry_on_failure(max_retries=3, retry_delay=1.0)
+@retry_on_failure(max_retries=3, delay=1.0)
 def call_coze_bot(
     message: str,
     image_path: Optional[str] = None,
@@ -94,10 +97,11 @@ def call_coze_bot(
         "parameters": {}
     }
 
-    response = requests.post(url, headers=headers, json=payload, timeout=60)
+    try:
+        response = requests.post(url, headers=headers, json=payload, timeout=60)
 
-    if response.status_code != 200:
-        raise Exception(f"API调用失败,状态码: {response.status_code}, 响应: {response.text}")
+        if response.status_code != 200:
+            raise Exception(f"API调用失败,状态码: {response.status_code}, 响应: {response.text}")
 
         return {
             'success': True,

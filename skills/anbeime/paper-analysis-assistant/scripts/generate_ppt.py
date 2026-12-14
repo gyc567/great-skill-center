@@ -85,10 +85,12 @@ def generate_ppt(txt_path: str, output_path: str) -> None:
     title.text = "统计信息"
 
     content_box = slide.placeholders[1].text_frame
+    # f-string 表达式里不能带反斜杠（Python 3.12 之前会直接语法错误），先算好再插值
+    paragraph_count = len([p for p in text.split("\n") if p.strip()])
     stats = [
         f"总字符数: {len(text):,}",
         f"总词数: {len(text.split()):,}",
-        f"段落数: {len([p for p in text.split('\\n') if p.strip()]):,}",
+        f"段落数: {paragraph_count:,}",
         f"句子数: {len(re.split(r'[.!?]+', text)):,}",
     ]
 

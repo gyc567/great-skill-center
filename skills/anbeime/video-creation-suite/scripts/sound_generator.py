@@ -9,7 +9,10 @@ import json
 import requests
 import time
 from typing import Dict, Any, List
-from .error_handler import retry_on_failure, ErrorLogger
+try:  # 兼容「作为包导入」和「直接 python scripts/xxx.py 运行」两种方式
+    from .error_handler import retry_on_failure, ErrorLogger
+except ImportError:  # 直接以脚本方式运行时没有包上下文
+    from error_handler import retry_on_failure, ErrorLogger
 
 logger = ErrorLogger()
 
@@ -41,7 +44,7 @@ class SunoMusicGenerator:
         else:
             logger.log_info("未设置 Suno API Key,将使用占位实现")
 
-    @retry_on_failure(max_retries=2, retry_delay=1.0)
+    @retry_on_failure(max_retries=2, delay=1.0)
     def generate_music(
         self,
         prompt: str,
@@ -319,7 +322,7 @@ class SunoMusicGenerator:
             }
 
 
-@retry_on_failure(max_retries=2, retry_delay=0.5)
+@retry_on_failure(max_retries=2, delay=0.5)
 def generate_sound_effects(
     sound_data: List[Dict[str, Any]],
     output_dir: str = "./output/sound_effects"
@@ -410,7 +413,7 @@ def generate_sound_effects(
     return results
 
 
-@retry_on_failure(max_retries=2, retry_delay=0.5)
+@retry_on_failure(max_retries=2, delay=0.5)
 def generate_background_music(
     music_data: Dict[str, Any],
     output_dir: str = "./output/background_music"

@@ -8,12 +8,15 @@ import os
 import sys
 from typing import Dict, Any, List
 import json
-from .error_handler import retry_on_failure, ErrorLogger
+try:  # 兼容「作为包导入」和「直接 python scripts/xxx.py 运行」两种方式
+    from .error_handler import retry_on_failure, ErrorLogger
+except ImportError:  # 直接以脚本方式运行时没有包上下文
+    from error_handler import retry_on_failure, ErrorLogger
 
 logger = ErrorLogger()
 
 
-@retry_on_failure(max_retries=2, retry_delay=0.5)
+@retry_on_failure(max_retries=2, delay=0.5)
 def generate_audio(narration_data: Dict[str, Any],
                    output_dir: str = "./output/audio",
                    voice_style: str = "male_young") -> Dict[str, Any]:

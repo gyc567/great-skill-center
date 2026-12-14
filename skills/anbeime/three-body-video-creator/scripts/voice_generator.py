@@ -8,7 +8,10 @@ import os
 import sys
 from typing import Dict, Any, List
 import json
-from .error_handler import retry_on_failure, ErrorLogger
+try:  # 兼容「作为包导入」和「直接 python scripts/xxx.py 运行」两种方式
+    from .error_handler import retry_on_failure, ErrorLogger
+except ImportError:  # 直接以脚本方式运行时没有包上下文
+    from error_handler import retry_on_failure, ErrorLogger
 
 # 导入 Edge-TTS 生成器
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'temp_qwen3_tts', 'qwen3-tts-local', 'scripts'))
@@ -21,7 +24,7 @@ except ImportError:
 logger = ErrorLogger()
 
 
-@retry_on_failure(max_retries=2, retry_delay=0.5)
+@retry_on_failure(max_retries=2, delay=0.5)
 def generate_voice(
     narration_data: Dict[str, Any],
     output_dir: str = "./output/voice"
