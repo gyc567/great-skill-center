@@ -113,6 +113,7 @@ All skills are organized under `skills/` by source.
 - `douyin-video-publish-sop` — 抖音卡片大字视频制作+发布端到端 SOP（情绪故事六卡文案→PIL大字卡→灰词埋词→ffmpeg合成→创作者中心发布）
 
 ## 视频制作流水线 (original - 自建)
+- `anime-short-daily` — 动漫短视频日更流水线（选题与事实核实 → 剧本 → 配音先行（逐句 TTS + 语音识别验音）→ 人物卡锁定 → 绑时间线分镜 → 链式生成静帧/片段/数据卡 → 逐段抽帧质检 → ffmpeg 拼片与双语大字字幕 → 成片机械体检 → 封面与发布包 → 多平台发布路由；11 步流程 + 9 条铁律 + 3 个确认点，成片校验器 6 个正反例测试）
 - `viral-video-copy` — 一键复制爆款视频（链接进去逐镜头拆钩子/结构/停留点 → 提炼钩子模板+秒数骨架+停留点清单 → 换主体/场景/台词出新脚本+分镜+每镜提示词+拍摄清单；复刻卡五段机械校验器 + 14 个正反例测试）
 - `koubo-video-pipeline` — 口播短视频全流程流水线（选题调研 → 照片驱动人物口播视频 → 片尾截图卡片 → 三平台发布文案 → 探店爆款封面风/海报风封面 → ffmpeg 合成与四件套核验）
 - `product-short-video` — 产品短视频生产线（多创意方向选型 → 主体一致性设定卡 → 分镜脚本 → 关键帧/图生视频 → 后期合成，面向投放 / 带货 / 种草）
@@ -138,4 +139,4 @@ All skills are organized under `skills/` by source.
 - `github-skill-audit-install` — 从任意 GitHub 仓库「安全审计 + 安装」Agent Skill 的标准流程（拉取完整清单 → P0/P1/P2 静态审计 → curl 直下安装 → 字节级完整性校验 → 与上游 diff → 输出审计报告）。本仓库中所有第三方技能的引入均走此流程。
 
 ---
-Total: 113 skills
+Total: 114 skills
