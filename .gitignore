@@ -11,3 +11,9 @@ coverage_html/
 .metrics/
 target/
 .alma-snapshots
+
+# 个人临时产物（仓库根目录，非 Skill 资产）
+/backtest.py
+/harmonic_detector(1).py
+/keywords/
+/github-repo-evaluator-workspace/
