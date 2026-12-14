@@ -132,6 +132,7 @@ All skills are organized under `skills/` by source.
 - `shortfilm-prompt` — 电影感 AI 短视频提示词生成器：5 段式结构 + 27 套类型模板（Sora / Kling / Veo / Seedance / 即梦通用）
 
 ## 技能工程 / 工具 (original - 自建)
+- `tk-product-picker` — TK 跨境选品雷达（0 元数据源每天自动交爆款清单：T0 基线 + T1 复扫算 Δviews/h → 毛利 ≥35% / 需求真实性 ≥2 个带货账号 / 合规双闸门（品类资质 + 品牌词）三道准入 → 饱和预警拦红海 → 五段式日报；附机械校验器 + 23 个正反例测试）
 - `topic-radar` — 爆款选题雷达（只认增速不认总量：T0 基线 + T1 复扫算 Δviews/h → 三道拦截（过期/水帖/推广）→ Reddit 真实痛点 + 0–15 秒开头钩子 → 每天交 3 个能拍的选题；附机械校验器 + 正反例测试）
 - `articulate-yourself-intelligently` — 清晰表达生产线（8~10 条核心观点库 → 微型故事/金字塔/跨域综合三框架 → 8 块乐高积木扩展；附观点库与成稿结构两套机械校验器 + 26 个正反例测试；提炼自 DAN KOE 同名 X 长文）
 
@@ -139,4 +140,4 @@ All skills are organized under `skills/` by source.
 - `github-skill-audit-install` — 从任意 GitHub 仓库「安全审计 + 安装」Agent Skill 的标准流程（拉取完整清单 → P0/P1/P2 静态审计 → curl 直下安装 → 字节级完整性校验 → 与上游 diff → 输出审计报告）。本仓库中所有第三方技能的引入均走此流程。
 
 ---
-Total: 114 skills
+Total: 115 skills
