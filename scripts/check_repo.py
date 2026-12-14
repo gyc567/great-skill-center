@@ -250,6 +250,11 @@ def check_eric(rep):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fix", action="store_true", help="自动修复能修的（README 计数）")
+    ap.add_argument(
+        "--check",
+        action="store_true",
+        help="只检查不修改（默认行为，保留此参数以兼容 PROJECT_RULES.md 里的调用方式）",
+    )
     ap.add_argument("--quiet", action="store_true", help="只输出问题")
     args = ap.parse_args()
 
