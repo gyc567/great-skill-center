@@ -1,8 +1,8 @@
 # AI Skills 创作小店
 
-> **158 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
+> **159 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
 
-[![Skills](https://img.shields.io/badge/Skills-158-blue)](skills/)
+[![Skills](https://img.shields.io/badge/Skills-159-blue)](skills/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Author](https://img.shields.io/badge/author-ERIC-orange)](https://topdigg.com)
 
@@ -100,6 +100,7 @@ GEO（生成式引擎优化）全链路、竞品情报、关键词研究、爆�
 | `audit` / `competitors` / `keywords` / `strategy` | 社媒搜索审计 / 竞品情报 / 关键词研究 / 增长策略 | ¥9.9 |
 | `xhs-title-formula` / `viral-headlines` / `hook-writer-pro` / `x-emotion-hook` | 小红书标题公式 / 爆款标题 / 钩子写作 | — |
 | `wechat-article` / `wechat-draft-push` / `wechat-topic-hunter` | 公众号爆文 / 草稿推送 / 选题猎手 | ¥9.9 |
+| `wechat-awesome-expert` | 公众号爆文专家人设包 — 23 条写作基因 + 去 AI 味 + 合规红线 + 12 项自查，配 4 个配套技能 | ¥39.9 |
 | `douyin-script-master` / `douyin-search-word-ending` | 抖音脚本 / 结尾热搜词截图法 | — |
 | `launch-skill` | 产品上线全流程启动 | ¥39.9 |
 | `link-ops-master` | 短链与归因运营大师 — 命名规范 / UTM / A-B / 转化回传 | ¥29.9 |

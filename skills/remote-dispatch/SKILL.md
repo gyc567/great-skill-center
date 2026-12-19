@@ -1,7 +1,16 @@
 ---
 name: remote-dispatch
+display_name: 远程派活
+display_name_en: Remote Dispatch
 description: >-
   将命令块派发到远程CodeBuddy网关执行，收回执结果。本机总控远程干活。适合多机器协同的AI编程场景。
+description_zh: >-
+  把带 [RUN:VPS] 的命令块派给远程机上的 CodeBuddy 网关跑，收回结果和回执。本机当总控，远程机干活。口令只在本机配置文件里。
+description_en: >-
+  Send [RUN:VPS] command blocks to a remote CodeBuddy Code gateway and collect the result.
+  The local WorkBuddy stays in control; the remote machine does the work.
+category: productivity
+version: 2.3.28
 brand: AI Skills 创作小店
 price: 990
 tags:

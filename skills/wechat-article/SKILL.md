@@ -88,6 +88,19 @@ author_blog: https://topdigg.com
 | 封面图提示词模板 | @references/cover-prompt.md |
 | 用户要 X、HN、Reddit 版本 | @references/other-platforms.md |
 
+## 交稿前跑自查校验器
+
+`references/self-check.md` 的 12 项里，有 9 项可以机械判定。交稿前跑一遍，别靠眼睛：
+
+```bash
+python3 scripts/check_manuscript.py 成稿.md          # 打印 12 项报告
+python3 scripts/check_manuscript.py 成稿.md --json   # 机器可读
+```
+
+退出码 0 = 通过，1 = 有未通过项。💡 标记的是算不出来、需要人确认的项。
+
+它拦的是这些：AI 指纹词、长破折号、品牌全称（该写简称的）、敏感词、文内 URL、段落超长、标题超字数或没数字、反问句不足、个人经历标注缺失。
+
 <!-- ERIC-AUTHOR-INFO:START -->
 ---
 
