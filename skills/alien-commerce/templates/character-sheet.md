@@ -27,7 +27,23 @@
 
 ## 锁定后记录（写进项目文件）
 
-- 角色图文件路径：
-- 外星人音色样本路径（第一段抠声后）：
-- 地球人音色样本路径：
+- 角色图文件路径：Nova `~/workspace/alien-commerce/assets/characters/alien-three-view.webp`；女主 `~/workspace/alien-commerce/assets/characters/heroine-v4-three-view.webp`
+- 外星人音色（2026-12-23 定版）：原 Nova 女声底座中位 189Hz，参考样本 `~/workspace/alien-commerce/assets/audio/voice/nova-189hz-whale-reference.mp3`（克隆优先/TTS+DSP 校 180–198Hz 兜底，禁 Dacey 与降调科技版），详见 `references/voice-card.md`
+- 地球人音色（2026-12-23 定版）：豆包 VV 原声 `multi_female_vv_v3_uranus_bigtts`，参考样本 `~/workspace/alien-commerce/assets/audio/voice/heroine-vv-doubao-reference.mp3`
+- 语速：英文 2.6–3.1 词/秒逐句实测；中文 ≤4.2 字/秒（目标 3.9）
 - 固定描述词（每段提示词只写身份不写长相）："外星人=@外星人图，地球人=@地球人图"
+
+
+## 双人同框身高标尺图（2026-12-17 新增，必做）
+
+两张独立三视图没有共同标尺，锁不住相对身高（四集实测 Nova/女主比值 0.82–1.16 漂移）。角色锁定后必须再生成一张双人标尺图并长期复用：
+
+```
+白底，Nova 与女主同一地面线并排全身站立，Nova 身高为女主的 1.12 倍、明显更高，高出约半个头，
+女主头顶约到 Nova 鼻梁—眼睛高度，两人正对镜头，写实电影质感，无文字无水印
+```
+
+- 生成后量测头顶→脚底像素比，1.10–1.14 才算锁定；不合格重抽标尺图，不带病开工。
+- 每段参考图固定顺序：①双人标尺图 ②Nova 三视图 ③女主三视图 ④本段首帧。
+- 身高方向只认 SKILL.md v3 的 1.12 一个数字（Nova 更高；0.90 已作废）；改方向先改 SKILL 再重做标尺图。
+- **现行锁定图（2026-12-17 用户更正 1.12）**：`~/workspace/alien-commerce/assets/characters/nova-heroine-height-scale-1.12.webp`（干净版作生成参考，量测 1467/1310=1.120）；标注版 `nova-heroine-height-scale-1.12-annotated.webp` 仅 QC 对照。旧 0.90 图已改名 `-DEPRECATED` 作废，禁止作参考。

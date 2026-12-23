@@ -1,0 +1,45 @@
+{
+  "episode": "",
+  "title": "",
+  "state": "topic",
+  "blocked_from": null,
+  "blocked_reason": "",
+  "locks": {
+    "nova_gender": "female",
+    "heroine_gender": "female",
+    "height_ratio": 1.12,
+    "height_tolerance": [
+      1.1,
+      1.14
+    ],
+    "heroine_voice": "multi_female_vv_v3_uranus_bigtts",
+    "nova_voice_hz": 189,
+    "nova_voice_tolerance_hz": [
+      180,
+      198
+    ],
+    "bgm": "bgm-free-mixkit270.mp3",
+    "bgm_volume": 0.35,
+    "lufs": -16,
+    "burned_ai_label": false,
+    "platform_ai_declaration": true
+  },
+  "confirmations": {
+    "script": false,
+    "firstframe": false,
+    "publish": false
+  },
+  "evidence": {},
+  "qc": {
+    "height_measurements": [],
+    "nova_f0_hz": null,
+    "speech_rate_wps": [],
+    "subtitle_overflow": null,
+    "black_block": null,
+    "watermark": null
+  },
+  "publish": {
+    "url": "",
+    "platform": "tiktok"
+  }
+}

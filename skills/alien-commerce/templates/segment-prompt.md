@@ -8,7 +8,9 @@
 禁止背景音乐，禁止字幕，100%电影实拍原生画面，严禁任何3D或CG塑料感。
 使用ARRI Alexa 65摄影机搭配50mm电影定焦镜头，光圈f/1.8。
 极度写实的手持摄影风格，轻微自然晃动。竖屏9:16。
-地球人=@地球人三视图，外星人=@外星人三视图，产品=@产品图。
+双人标尺图=@标尺图，地球人=@地球人三视图，外星人=@外星人三视图，产品=@产品图。
+Nova 身高为女主的 1.12 倍、明显更高，高出约半个头，女主头顶约到 Nova 鼻梁—眼睛高度，两人同一地面平面，全程保持此身高差。
+Nova is 1.12x the woman's height, noticeably taller by about half a head, top of the woman's head at Nova's nose-to-eye level, same ground plane, keep this height difference in every shot.
 ```
 
 ## 段落模板
@@ -42,3 +44,13 @@
 3. 模型默认高价：第二段起检查模型选择（LibTV 作者教程坑位）。
 4. @ 绑定会丢：每段新节点重新 @ 角色图与声音。
 5. 字幕 AI 直出易错字：生成时禁止字幕，剪映后期识别添加。
+
+
+## 宏观↔微观缩放写法（2026-12-17 新增）
+
+每集至少一次完整缩放链，分镜逐段标注 Macro / Transition / Micro / Return：
+- Macro：主体全景 + 双人同平面（顺带建立 1.12 身高锚（Nova 更高））。
+- Transition：镜头推近入口（草叶/骨面/滤网孔），写 `camera pushes in through ..., both characters shrink together keeping the 1.12 height ratio`，同一视觉锚点贯穿内外。
+- Micro：双人站在微观结构上，微观物体有尺度参照（纤维如巨树、微生物如牛群），不只发光颗粒。
+- Return：`camera pulls back out to the macro scene`，宏观对照收尾。
+收藏物（表/流程图）后期半透明叠在微观图上，占屏 ≤65%，首帧禁止预留大黑块/空白面板。

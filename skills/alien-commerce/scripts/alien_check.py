@@ -75,20 +75,62 @@ def check(text, product=None):
     for w in WARN_WORDS:
         if w in text:
             warnings.append("absolute claim word, verify basis: %s" % w)
-    if not re.search(r"AI生成|AI标识|内容由AI", text):
-        errors.append("missing AI label declaration")
+    # 2026-12-23 user rule: no burned-in AI label; platform declaration only.
+    if not re.search(r"勾选[^\n]{0,20}内容由\s*AI\s*生成|平台[^\n]{0,20}AI[^\n]{0,10}声明", text):
+        errors.append("missing platform AI declaration checkbox (burned-in label is banned)")
+    for line in text.splitlines():
+        if re.search(r"禁止|不得|不要|无烧录|不烧录|禁烧录", line):
+            continue
+        if re.search(r"AI\s*生成标注全程|AI\s*标注全程|画面加\s*AI\s*标识|左上角[^\n]{0,12}AI生成|AILabel", line):
+            errors.append("burned-in AI label banned (2026-12-23): " + line.strip()[:80])
+            break
     if "实拍" not in text:
         warnings.append("no real-shot demo segment")
     return errors, warnings, segs
+
+
+
+def check_nova(text):
+    """Nova science-episode script checks (v3, 2026-12-17): hook/scale/height lock."""
+    errors, warnings = [], []
+    head = text[:1200]
+    if not re.search(r"\?|？|为什么|Why", head):
+        errors.append("nova hook: no rhetorical question in opening (question must come before answer)")
+    if not re.search(r"doing it wrong|don't|doesn't|False|不是|假的|搞错", head):
+        warnings.append("nova hook: no negation answer after the question")
+    if not re.search(r"\d", head):
+        warnings.append("nova hook: no number in opening/title area (move a number into Seg1 or title)")
+    if "微观" not in text:
+        errors.append("nova scale: no micro-world segment")
+    if not re.search(r"宏观|Macro|拉回|pulls back|推镜|pushes in|缩小", text):
+        warnings.append("nova scale: no macro<->micro zoom chain markers (Macro/Transition/Micro/Return)")
+    if not re.search(r"截图|Screenshot|save this|收藏", text):
+        errors.append("nova bookmark item: no screenshot/save instruction")
+    if re.search(r"黑块|空白面板|black panel", text):
+        warnings.append("nova overlay: black/blank panel mentioned - use translucent overlay on micro image instead")
+    if not re.search(r"1\.12|身高锁定|高出约半个头|nose-to-eye level", text):
+        warnings.append("nova height lock: script/plan does not state 1.12 height ratio, Nova taller (add anchor sentence)")
+    for line in text.splitlines():
+        if re.search(r"禁止|不得|不要|无烧录|不烧录|禁烧录", line):
+            continue
+        if re.search(r"AI\s*生成标注全程|AI\s*标注全程|画面加\s*AI\s*标识|左上角[^\n]{0,12}AI生成|AILabel", line):
+            errors.append("burned-in AI label banned (2026-12-23): " + line.strip()[:80])
+            break
+    return errors, warnings
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("--product", default=None)
+    ap.add_argument("--nova", action="store_true", help="Nova science episode checks (hook/scale/height)")
     args = ap.parse_args()
     text = open(args.file, encoding="utf-8").read()
-    errors, warnings, segs = check(text, args.product)
+    if args.nova:
+        errors, warnings = check_nova(text)
+        segs = []
+    else:
+        errors, warnings, segs = check(text, args.product)
     if segs:
         total = segs[-1]["end"]
         chars = sum(s["dialogue_chars"] for s in segs)
