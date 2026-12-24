@@ -29,7 +29,7 @@
 
 - 角色图文件路径：Nova `~/workspace/alien-commerce/assets/characters/alien-three-view.webp`；女主 `~/workspace/alien-commerce/assets/characters/heroine-v4-three-view.webp`
 - 外星人音色（2026-12-23 定版）：原 Nova 女声底座中位 189Hz，参考样本 `~/workspace/alien-commerce/assets/audio/voice/nova-189hz-whale-reference.mp3`（克隆优先/TTS+DSP 校 180–198Hz 兜底，禁 Dacey 与降调科技版），详见 `references/voice-card.md`
-- 地球人音色（2026-12-23 定版）：豆包 VV 原声 `multi_female_vv_v3_uranus_bigtts`，参考样本 `~/workspace/alien-commerce/assets/audio/voice/heroine-vv-doubao-reference.mp3`
+- 地球人音色（2026-12-24 定版）：edge-tts `en-US-AriaNeural` 原声，不变调。参考样本 `assets/audio/voice/heroine-aria-reference.mp3`。豆包 VV 作废。
 - 语速：英文 2.6–3.1 词/秒逐句实测；中文 ≤4.2 字/秒（目标 3.9）
 - 固定描述词（每段提示词只写身份不写长相）："外星人=@外星人图，地球人=@地球人图"
 

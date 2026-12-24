@@ -12,7 +12,7 @@
       1.1,
       1.14
     ],
-    "heroine_voice": "multi_female_vv_v3_uranus_bigtts",
+    "heroine_voice": "en-US-AriaNeural",
     "nova_voice_hz": 189,
     "nova_voice_tolerance_hz": [
       180,

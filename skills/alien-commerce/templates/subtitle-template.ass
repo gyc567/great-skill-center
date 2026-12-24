@@ -1,7 +1,12 @@
 [Script Info]
-; 字幕定版模板（一键出片流水线 v2，2026-12-15 定版，勿临场改参数）
-; 英文 34pt 白字在上 / 中文 42pt 米黄在下 / 中文每 16 字手动断行 \N / 标题前 3.5s / 禁烧录「AI生成」标注（2026-12-23 写死，无 AILabel 样式/事件；合规只勾平台 AI 声明）
-; 用法：复制本文件，按 6 段×10s 填 Dialogue 行，英文行与中文行同时间轴双行同屏
+; 字幕定版模板（一键出片流水线 v2，2026-12-15 定版；2026-12-24 按 Eric 规则改中英主次）
+; 2026-12-24 Eric 定：题目和字幕以英文为主，中文为辅——英文要更大、更醒目，英文在上、中文在下。适用于画面标题（前 3.5s）和烧录字幕。旧「英文 34 / 中文 42」作废。
+; 字幕：英文 46pt 白字在上（MarginV 150） / 中文 32pt 米黄在下（MarginV 60） / 中文每 16 字手动断行 \N / 标题前 3.5s
+; 标题：双语标题时英文标题 TitleEN 56pt 在上，中文标题 TitleZH 36pt 在下，英文必须大于中文。
+; TikTok 英文版：标题和封面都只显示英文，不要显示中文——英文版发布时删掉 TitleZH 事件，标题只留英文。
+; 字幕按口语句逐句切换，每句的起止对齐该句实际说话时间；不要按 10s 一段整块显示（猫糖尿病集整段字幕遮住人物下半身，且第 2、6、9 句提前切换）。
+; 禁烧录「AI生成」标注（2026-12-23 写死，无 AILabel 样式/事件；合规只勾平台 AI 声明）
+; 用法：复制本文件，按干声逐句时间填 Dialogue 行，一句一组 EN+ZH，英文行与中文行同时间轴双行同屏
 Title: Nova Explains Earth subtitle template
 ScriptType: v4.00+
 PlayResX: 720
@@ -11,23 +16,23 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: EN,Noto Sans CJK SC,34,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1.5,2,40,40,150,1
-Style: ZH,Noto Sans CJK SC,42,&H00CCF2FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,1.5,2,40,40,60,1
-Style: Title,Noto Sans CJK SC,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,40,40,90,1
+Style: EN,Noto Sans CJK SC,46,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1.5,2,40,40,150,1
+Style: ZH,Noto Sans CJK SC,32,&H00CCF2FF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1.5,2,40,40,60,1
+Style: TitleEN,Noto Sans CJK SC,56,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,40,40,90,1
+Style: TitleZH,Noto Sans CJK SC,36,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,40,40,230,1
+Style: Title,Noto Sans CJK SC,56,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,8,40,40,90,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.50,Title,,0,0,0,,<英文标题>\N<中文标题>
-; 每段两行：EN 在上（MarginV 150）、ZH 在下（MarginV 60），中文每 16 字加 \N 断行
-Dialogue: 0,0:00:00.00,0:00:10.00,EN,,0,0,0,,<seg1 english line, break long lines with \N>
-Dialogue: 0,0:00:00.00,0:00:10.00,ZH,,0,0,0,,<seg1 中文台词每16字\N断行>
-Dialogue: 0,0:00:10.00,0:00:20.00,EN,,0,0,0,,<seg2 english>
-Dialogue: 0,0:00:10.00,0:00:20.00,ZH,,0,0,0,,<seg2 中文>
-Dialogue: 0,0:00:20.00,0:00:30.00,EN,,0,0,0,,<seg3 english>
-Dialogue: 0,0:00:20.00,0:00:30.00,ZH,,0,0,0,,<seg3 中文>
-Dialogue: 0,0:00:30.00,0:00:40.00,EN,,0,0,0,,<seg4 english>
-Dialogue: 0,0:00:30.00,0:00:40.00,ZH,,0,0,0,,<seg4 中文>
-Dialogue: 0,0:00:40.00,0:00:50.00,EN,,0,0,0,,<seg5 english>
-Dialogue: 0,0:00:40.00,0:00:50.00,ZH,,0,0,0,,<seg5 中文>
-Dialogue: 0,0:00:50.00,0:01:00.00,EN,,0,0,0,,<seg6 english>
-Dialogue: 0,0:00:50.00,0:01:00.00,ZH,,0,0,0,,<seg6 中文>
+; 标题前 3.5s：英文标题在上（56），中文标题在下（36）。TikTok 英文版只保留 TitleEN 这一行
+Dialogue: 0,0:00:00.00,0:00:03.50,TitleEN,,0,0,0,,<English title>
+Dialogue: 0,0:00:00.00,0:00:03.50,TitleZH,,0,0,0,,<中文标题>
+; 逐句字幕：一句一组，EN 在上（46，MarginV 150）、ZH 在下（32，MarginV 60），中文每 16 字加 \N 断行
+; 下面的时间只是占位，实际按干声每句的起止填写
+Dialogue: 0,0:00:00.00,0:00:03.50,EN,,0,0,0,,<sentence 1 english, break long lines with \N>
+Dialogue: 0,0:00:00.00,0:00:03.50,ZH,,0,0,0,,<第1句中文每16字\N断行>
+Dialogue: 0,0:00:03.80,0:00:09.40,EN,,0,0,0,,<sentence 2 english>
+Dialogue: 0,0:00:03.80,0:00:09.40,ZH,,0,0,0,,<第2句中文>
+Dialogue: 0,0:00:09.60,0:00:11.40,EN,,0,0,0,,<sentence 3 english>
+Dialogue: 0,0:00:09.60,0:00:11.40,ZH,,0,0,0,,<第3句中文>
+; ……后续每句同样一组 EN+ZH，直到片尾

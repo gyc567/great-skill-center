@@ -78,6 +78,12 @@ def check(text, product=None):
     # 2026-12-23 user rule: no burned-in AI label; platform declaration only.
     if not re.search(r"勾选[^\n]{0,20}内容由\s*AI\s*生成|平台[^\n]{0,20}AI[^\n]{0,10}声明", text):
         errors.append("missing platform AI declaration checkbox (burned-in label is banned)")
+    if not re.search(r"外壳|排名|数字对比|What-if|争议裁决|Top\s*\d|vs\b", text, re.I):
+        errors.append("nova shell: declare science shell (ranking/number-contrast/what-if/verdict, 2026-12-23)")
+    if not re.search(r"封面大字|大字问句|cover.*question", text, re.I):
+        errors.append("nova cover: no big-question cover spec (dual shot + 3-6 word yellow/white question, 2026-12-23)")
+    if not re.search(r"Team\s+\w+\s+or\s+Team|站队|报队名", text):
+        errors.append("nova ending: no team-choice ending (Team X or Team Y? + Comment your team, 2026-12-23)")
     for line in text.splitlines():
         if re.search(r"禁止|不得|不要|无烧录|不烧录|禁烧录", line):
             continue
@@ -110,6 +116,12 @@ def check_nova(text):
         warnings.append("nova overlay: black/blank panel mentioned - use translucent overlay on micro image instead")
     if not re.search(r"1\.12|身高锁定|高出约半个头|nose-to-eye level", text):
         warnings.append("nova height lock: script/plan does not state 1.12 height ratio, Nova taller (add anchor sentence)")
+    if not re.search(r"外壳|排名|数字对比|What-if|争议裁决|Top\s*\d|vs\b", text, re.I):
+        errors.append("nova shell: declare science shell (ranking/number-contrast/what-if/verdict, 2026-12-23)")
+    if not re.search(r"封面大字|大字问句|cover.*question", text, re.I):
+        errors.append("nova cover: no big-question cover spec (dual shot + 3-6 word yellow/white question, 2026-12-23)")
+    if not re.search(r"Team\s+\w+\s+or\s+Team|站队|报队名", text):
+        errors.append("nova ending: no team-choice ending (Team X or Team Y? + Comment your team, 2026-12-23)")
     for line in text.splitlines():
         if re.search(r"禁止|不得|不要|无烧录|不烧录|禁烧录", line):
             continue

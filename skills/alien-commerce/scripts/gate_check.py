@@ -2,7 +2,7 @@
 """Validate project.json locks, state machine, confirmations, QC evidence."""
 import argparse, json, sys
 STATES=["topic","script","voice","firstframe","video","assembly","publish","review","done"]
-LOCKS={"nova_gender":"female","heroine_gender":"female","height_ratio":1.12,"heroine_voice":"multi_female_vv_v3_uranus_bigtts","nova_voice_hz":189,"bgm":"bgm-free-mixkit270.mp3","bgm_volume":0.35,"lufs":-16,"burned_ai_label":False,"platform_ai_declaration":True}
+LOCKS={"nova_gender":"female","heroine_gender":"female","height_ratio":1.12,"heroine_voice":"en-US-AriaNeural","nova_voice_hz":189,"bgm":"bgm-free-mixkit270.mp3","bgm_volume":0.35,"lufs":-16,"burned_ai_label":False,"platform_ai_declaration":True}
 def check(p):
     e=[]
     if p.get("state") not in STATES+["blocked"]: e.append(f"bad state {p.get('state')}")
