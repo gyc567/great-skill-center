@@ -142,3 +142,4 @@ All skills are organized under `skills/` by source.
 
 ---
 Total: 115 skills
+- `yt-dlp` — yt-dlp 视频下载器：YouTube/B站/Twitter/TikTok/抖音等 1000+ 站点，画质字幕封面全选，SponsorBlock 去广告

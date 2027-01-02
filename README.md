@@ -1,8 +1,8 @@
 # AI Skills 创作小店
 
-> **159 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
+> **161 个可直接投产的 AI Agent Skills** —— 营销增长、视频电影、内容创作、开发工程、个人 IP、电商出海六大领域，全部免费使用。
 
-[![Skills](https://img.shields.io/badge/Skills-159-blue)](skills/)
+[![Skills](https://img.shields.io/badge/Skills-161-blue)](skills/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Author](https://img.shields.io/badge/author-ERIC-orange)](https://topdigg.com)
 
@@ -86,7 +86,7 @@ npx degit gyc567/great-skill-center/skills/geo-audit ~/.agents/skills/geo-audit
 | `visual-explainer-skill` | 视觉讲解图 — 白板/信息图/幻灯/思维导图/线框稿 | ¥29.9 |
 | `whiteboard-explainer` | 白板手绘风讲解视频 — HyperFrames 架构，逐元素隔离作画 | ¥19.9 |
 
-### 📈 营销与增长（37）
+### 📈 营销与增长（38）
 
 GEO（生成式引擎优化）全链路、竞品情报、关键词研究、爆款公式。
 
@@ -111,6 +111,7 @@ GEO（生成式引擎优化）全链路、竞品情报、关键词研究、爆�
 | `social-media-crawler` | 社媒批量采集 — 12 平台（小红书/抖音/B站/闲鱼/淘宝…）319 条命令，评论+词云+HTML报告，MIT 可商用 | ¥39.9 |
 | `cutaway` | 3D 拆解动画大师 — 一张图生成会自己拆开的 3D 场景，单文件 HTML + 60fps 影片 + 同步配乐（MIT） | ¥39.9 |
 | `tk-product-picker` | TK 跨境选品雷达 — 0 元数据源每天自动交爆款清单，只认增速不认总量，毛利/需求真实性/合规三道闸门 + 饱和预警 | ¥29.9 |
+| `tk-ugc-slideshow` | TK 图文轮播闭环 — 竞品调研 → 真实案例选题 → 钩子 A/B → 逐页文案四门禁 → AI 配图 → 本机渲染叠字 + 机械校验器 → 发布包 → 数据回流诊断矩阵 | ¥29.9 |
 
 ### ✍️ 内容创作（19）
 
@@ -262,6 +263,8 @@ great-skill-center/
 |---|---|---|
 | `story-studio` | CC BY-NC-SA 4.0 | konlu |
 | `personal-ip-master` | CC BY-NC 4.0 | 耳总（gyc567） |
+| `yt-dlp` | yt-dlp 视频下载器：YouTube/B站/Twitter/TikTok/抖音等 1000+ 站点，画质字幕封面全选，SponsorBlock 去广告 | 免费 |
+
 
 这类 Skill 的定价列标记为「非商用」，**不会在 SkillPay 上架**。若需商业使用，
 必须事先取得原作者书面授权。
